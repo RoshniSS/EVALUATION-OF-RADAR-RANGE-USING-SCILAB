@@ -24,6 +24,64 @@ range at which a radar can detect a target.
 8. Display the Output: Display the maximum radar detection range in metres or kilometres.
 
 9. Verify the Result: Analyse the output and study the effect of different radar parameters on the maximum detection range.
+# CODE
+<pre>
+clc;
+clear;
+close;
+
+c = 3e8;
+lambda = 0.03;
+sigma = 1;
+Pmin = 1e-13;
+Gr = 8;
+
+Pt = 10:10:100;
+Gt = 40;
+
+Rmax1 = ((Pt .* Gt .* Gr .* (lambda^2) .* sigma) ./ ((4 * %pi)^3 .* Pmin)).^(1/4);
+
+disp("Rmax1 = ");
+disp(Rmax1);
+
+subplot(3,1,1);
+plot(Pt, Rmax1);
+xgrid();
+title("Maximum Range vs Transmitted Power");
+xlabel("Transmitted Power");
+ylabel("Maximum Range");
+
+Pt = 60;
+Gt = 1:1:10;
+
+Rmax2 = ((Pt .* Gt .* Gr .* (lambda^2) .* sigma) ./ ((4 * %pi)^3 .* Pmin)).^(1/4);
+
+disp("Rmax2 = ");
+disp(Rmax2);
+
+subplot(3,1,2);
+plot(Gt, Rmax2);
+xgrid();
+title("Maximum Range vs Antenna Gain");
+xlabel("Antenna Gain");
+ylabel("Maximum Range");
+
+Pt = 10;
+Gt = 40;
+Pmin = 1e-13:1e-12:1e-8;
+
+Rmax3 = ((Pt .* Gt .* Gr .* (lambda^2) .* sigma) ./ ((4 * %pi)^3 .* Pmin)).^(1/4);
+
+disp("Rmax3 = ");
+disp(Rmax3);
+
+subplot(3,1,3);
+plot(Pmin, Rmax3);
+xgrid();
+title("Maximum Range vs Minimum Detectable Power");
+xlabel("Minimum Detectable Power");
+ylabel("Maximum Range");
+</pre>
 # TABULATION 
 <img width="1453" height="915" alt="image" src="https://github.com/user-attachments/assets/b0e688ee-1bee-403b-8fc5-920e85917fd1" />
 
