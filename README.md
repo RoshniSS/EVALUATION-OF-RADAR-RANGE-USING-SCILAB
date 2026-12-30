@@ -89,4 +89,6 @@ ylabel("Maximum Range");
  <img width="1522" height="942" alt="image" src="https://github.com/user-attachments/assets/ea304c38-f4a1-4349-b55c-f653bac02f48" />
 
 # RESULT
+<img width="1280" height="619" alt="image" src="https://github.com/user-attachments/assets/c645f091-c4ef-474f-b4f9-52c461c474df" />
+
 <img width="1439" height="341" alt="image" src="https://github.com/user-attachments/assets/9a63ee35-57d6-4bd7-a4db-86403549936f" />
